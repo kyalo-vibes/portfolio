@@ -215,7 +215,11 @@
     .card, .card-icon .icon { transition: translate 200ms ease-out, rotate 200ms var(--spring); }
     .grid .card:hover { translate: 0 -0.25rem; }
     .grid .card:hover .card-icon .icon { translate: 0 -2px; rotate: -10deg; }
-    .is-copied { animation: pulse 300ms ease-out; }
+    /* Copy email: the ring draws itself closed, then the tick draws inside it.
+       A dash of 1 with a gap of 2, offset 1.05, keeps both hidden until drawn (no stray dot from the round caps). */
+    .icon-check path { stroke-dasharray: 1 2; stroke-dashoffset: 1.05; }
+    .is-copied .check-ring { animation: draw 450ms cubic-bezier(0.65, 0, 0.35, 1) forwards; }
+    .is-copied .check-tick { animation: draw 250ms ease-out 400ms forwards; }
     .headline > span { animation: wipe 800ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
     .headline > span:nth-child(2) { animation-delay: 120ms; }
     .headline > span:nth-child(3) { animation-delay: 240ms; }
@@ -235,7 +239,7 @@
     @keyframes wipe { from { clip-path: inset(100% -0.1em -0.1em); transform: translateY(0.15em); } to { clip-path: inset(-0.1em); transform: none; } }
     @keyframes rise { from { opacity: 0; transform: translateY(0.75rem); } to { opacity: 1; transform: none; } }
     @keyframes fade-up { from { opacity: 0; transform: translateY(1.5rem); } }
-    @keyframes pulse { 50% { transform: scale(1.06); } }
+    @keyframes draw { to { stroke-dashoffset: 0; } }
     @keyframes ping { from { opacity: 0.6; transform: scale(1); } 70%, to { opacity: 0; transform: scale(2.4); } }
     @keyframes wave { 15%, 45% { rotate: 14deg; } 30%, 60% { rotate: -8deg; } 75% { rotate: 0deg; } }
 
@@ -254,7 +258,6 @@
 <svg class="sprite" aria-hidden="true">
   <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v5h6M16 13H8M16 17H8M10 9H8"/></symbol>
   <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></symbol>
   <symbol id="i-trend" viewBox="0 0 24 24"><path d="m22 7-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
   <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="5" height="5" rx="1"/><rect x="16" y="3" width="5" height="5" rx="1"/><rect x="3" y="16" width="5" height="5" rx="1"/><path d="M21 16h-3a2 2 0 0 0-2 2v3M21 21v.01M12 7v3a2 2 0 0 1-2 2H7M3 12h.01M12 3h.01M12 16v.01M16 12h1M21 12v.01M12 21v-1"/></symbol>
@@ -313,7 +316,7 @@
           <a class="btn btn-primary" href="kevin-kyalo-cv.pdf" target="_blank" aria-describedby="new-tab" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>View CV</a>
           <a class="btn btn-secondary" href="https://github.com/kyalo-vibes" target="_blank" aria-describedby="new-tab" rel="me noopener noreferrer"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
           <a class="btn btn-secondary" href="https://www.linkedin.com/in/kevin-kyalo/" target="_blank" aria-describedby="new-tab" rel="me noopener noreferrer"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
-          <button class="btn btn-secondary js-only" type="button" data-email-user="kevin.kioko4" data-email-domain="gmail.com"><svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg><span class="btn-label">Copy email</span></button>
+          <button class="btn btn-secondary js-only" type="button" data-email-user="kevin.kioko4" data-email-domain="gmail.com"><svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path class="check-ring" pathLength="1" d="M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20"/><path class="check-tick" pathLength="1" d="m8 12.5 2.5 2.5 5.5-5.5"/></svg><span class="btn-label">Copy email</span></button>
         </div>
       </div>
     </div>
@@ -476,7 +479,7 @@
       <span class="wave" aria-hidden="true">👋</span>
       <h2 id="contact-title" class="reveal">Have a backend problem worth solving? Let's talk.</h2>
       <div class="actions reveal">
-        <button class="btn btn-secondary js-only" type="button" data-email-user="kevin.kioko4" data-email-domain="gmail.com"><svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-check" aria-hidden="true"><use href="#i-check"/></svg><span class="btn-label">Copy email</span></button>
+        <button class="btn btn-secondary js-only" type="button" data-email-user="kevin.kioko4" data-email-domain="gmail.com"><svg class="icon icon-copy" aria-hidden="true"><use href="#i-copy"/></svg><svg class="icon icon-check" viewBox="0 0 24 24" aria-hidden="true"><path class="check-ring" pathLength="1" d="M12 2a10 10 0 1 1 0 20a10 10 0 1 1 0-20"/><path class="check-tick" pathLength="1" d="m8 12.5 2.5 2.5 5.5-5.5"/></svg><span class="btn-label">Copy email</span></button>
         <a class="btn btn-secondary" href="https://github.com/kyalo-vibes" target="_blank" aria-describedby="new-tab" rel="me noopener noreferrer"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-github"/></svg>GitHub</a>
         <a class="btn btn-secondary" href="https://www.linkedin.com/in/kevin-kyalo/" target="_blank" aria-describedby="new-tab" rel="me noopener noreferrer"><svg class="icon icon-brand" aria-hidden="true"><use href="#i-linkedin"/></svg>LinkedIn</a>
         <a class="btn btn-primary" href="kevin-kyalo-cv.pdf" target="_blank" aria-describedby="new-tab" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#i-file"/></svg>View CV</a>
